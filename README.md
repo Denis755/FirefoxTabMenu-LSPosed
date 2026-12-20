@@ -1,33 +1,35 @@
 # Firefox Tab Menu (LSPosed)
 
-Модуль LSPosed для Firefox на Android с полосой вкладок (планшеты): меню по удержанию пальца на вкладке, как в Chrome.
+An LSPosed module for Firefox for Android builds with a tab strip (tablets). Long-press a tab to get a context menu, like in Chrome.
 
-- Новая вкладка справа
-- Дублировать (с историей «назад»)
-- Отключить / включить звук на вкладке
-- Отправить на своё устройство (экран «Поделиться» Firefox)
-- Закрыть · Закрыть другие вкладки · Закрыть вкладки слева · Закрыть вкладки справа
+- New tab to the right
+- Duplicate (keeps the back history)
+- Mute / unmute tab
+- Send to your device (Firefox's share sheet)
+- Close · Close other tabs · Close tabs to the left · Close tabs to the right
 
-Удержание открывает меню, а если повести пальцем, меню исчезает и вкладку можно перетаскивать. Пока на вкладке играет звук, перед её названием стоит 🔊, а если звук отключён — 🔇.
+A long press opens the menu. If you move your finger, the menu closes and you can drag the tab as usual. While a tab is playing sound, its title starts with 🔊, and a muted tab shows 🔇.
 
-## Совместимость
+The menu labels are in Russian.
 
-Работает с браузерами на основе современного Firefox для Android (Fenix), где есть полоса вкладок. Проверено: Firefox Nightly 164, Iceraven 2.55, Waterfox 1.2.13. Модуль цепляется только за классы Fenix с сохранёнными именами и публичный API GeckoView, остальное находит рефлексией. Если сборка несовместима, меню просто не появится.
+## Compatibility
 
-В Waterfox полоса вкладок по умолчанию выключена: «Настройки → Персонализация → Показать панель вкладок».
+Works with browsers based on modern Firefox for Android (Fenix) that have the tab strip. Tested on Firefox Nightly 164, Iceraven 2.55 and Waterfox 1.2.13. The module only hooks Fenix classes whose names survive minification and the public GeckoView API, and finds everything else by reflection. If a build is not compatible, the menu simply does not appear.
 
-## Установка
+In Waterfox the tab strip is off by default: Settings → Customize → Show tab bar.
 
-1. Установить APK из [Releases](../../releases).
-2. В LSPosed включить модуль и отметить нужные браузеры.
-3. Остановить браузер в настройках приложений и открыть заново.
+## Installation
 
-## Сборка
+1. Install the APK from [Releases](../../releases).
+2. Enable the module in LSPosed and select the browsers you want.
+3. Force-stop the browser in Android app settings and open it again.
 
-Нужны JDK 17+ и Python 3. Android SDK не нужен: код компилируется против заглушек API из `dev/stubs`, apktool, r8 и uber-apk-signer скачиваются в `tools/`.
+## Building
+
+Requires JDK 17+ and Python 3. No Android SDK is needed: the code is compiled against API stubs in `dev/stubs`, and apktool, r8 and uber-apk-signer are downloaded into `tools/`.
 
 ```
 python build.py
 ```
 
-Результат: `out/FirefoxTabMenu-LSPosed.apk`, подписанный ключом из `keystore/` (создаётся при первой сборке).
+Output: `out/FirefoxTabMenu-LSPosed.apk`, signed with the key in `keystore/` (created on the first build).
