@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Firefox Tab Menu</string>
+    <string name="xposed_description">Меню по удержанию вкладки в полосе вкладок Firefox, как в Chrome: новая вкладка справа, дублирование, звук, отправка на устройство, закрытие вкладок. Значок звука на вкладке.</string>
+</resources>

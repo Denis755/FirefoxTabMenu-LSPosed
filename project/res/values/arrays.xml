@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="xposed_scope">
+        <item>org.mozilla.fenix</item>
+        <item>io.github.forkmaintainers.iceraven</item>
+        <item>org.mozilla.firefox</item>
+        <item>org.mozilla.firefox_beta</item>
+        <item>org.mozilla.fennec_fdroid</item>
+        <item>org.ironfoxoss.ironfox</item>
+        <item>net.waterfox.android.release</item>
+    </string-array>
+</resources>
